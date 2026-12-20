@@ -102,18 +102,47 @@ struct Simulation{
     }
 
     void applyBoundaryConditions(Particle & particle){
-        if (particle.pos.x >= conf::window_size_f.x && particle.speed.x > 0){
-            particle.speed.x = - particle.speed.x;
-        }
-        else if (particle.pos.x < 0 && particle.speed.x < 0){
-            particle.speed.x = - particle.speed.x;
+        if (particle.pos.x >= conf::wall_thickness*2.0f && particle.pos.x <= conf::window_size_f.x - conf::wall_thickness*2.0f &&
+            particle.pos.y >= conf::wall_thickness*2.0f && particle.pos.y <= conf::window_size_f.y - conf::wall_thickness*2.0f){
+            return;
         }
 
-        if (particle.pos.y >= conf::window_size_f.y && particle.speed.y > 0){
-            particle.speed.y = - particle.speed.y;
-        }
-        else if (particle.pos.y < 0 && particle.speed.y < 0){
-            particle.speed.y = - particle.speed.y;
+        if (particle.pos.x >= conf::window_size_f.x - conf::wall_thickness)
+            particle.acc.x += conf::wall_force * (conf::window_size_f.x - conf::wall_thickness - particle.pos.x );
+            if (particle.pos.x >= conf::window_size_f.x && particle.speed.x > 0){
+                particle.speed.x = - particle.speed.x;
+            }
+        else if (particle.pos.x < conf::wall_thickness)
+            particle.acc.x += conf::wall_force * (conf::wall_thickness - particle.pos.x);
+            if (particle.pos.x < 0 && particle.speed.x < 0){
+                particle.speed.x = - particle.speed.x;
+            }
+
+        if (particle.pos.y >= conf::window_size_f.y - conf::wall_thickness)
+            particle.acc.y += conf::wall_force * (conf::window_size_f.y - conf::wall_thickness - particle.pos.y);
+            if (particle.pos.y >= conf::window_size_f.y && particle.speed.y > 0){
+                particle.speed.y = - particle.speed.y;
+            }
+        else if (particle.pos.y < conf::wall_thickness)
+            particle.acc.y += conf::wall_force * (conf::wall_thickness - particle.pos.y);
+            if (particle.pos.y < 0 && particle.speed.y < 0){
+                particle.speed.y = - particle.speed.y;
+            }
+
+        // corners (avoid getting stuck)
+        for (uint32_t i = 0; i < 4; i++){
+            sf::Vector2f corner;
+            if (i == 0) corner = {0, 0};
+            else if (i == 1) corner = {conf::window_size_f.x, 0};
+            else if (i == 2) corner = {conf::window_size_f.x, conf::window_size_f.y};
+            else corner = {0, conf::window_size_f.y};
+
+            sf::Vector2f diff = particle.pos - corner;
+            float dist = norme(diff);
+            if (dist < conf::wall_thickness*2){
+                sf::Vector2f u = diff / dist;
+                particle.acc += conf::wall_force * (conf::wall_thickness*2 - dist) * u;
+            }
         }
     }
 

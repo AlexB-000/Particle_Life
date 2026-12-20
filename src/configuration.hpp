@@ -4,7 +4,7 @@
 namespace conf
 {
 //Window configuration
-sf::Vector2u const window_size = {1600, 900};
+sf::Vector2u const window_size = {1700, 900};
 sf::Vector2f const window_size_f = static_cast<sf::Vector2f>(window_size);
 
 uint32_t const max_framerate = 120;
@@ -17,6 +17,9 @@ constexpr uint32_t quantity = total_quantity / types;
 constexpr float k_friction = 0.95f;
 constexpr float repulsion = 10.0f;
 constexpr float interactions_dist[3] {16.0f, 32.0f, 64.0f};
+
+constexpr float wall_thickness = 32.0f;
+constexpr float wall_force = 5.0f;
 
 constexpr float particle_size = 2.0f;
 
