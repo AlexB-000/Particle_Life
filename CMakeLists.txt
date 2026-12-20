@@ -12,6 +12,8 @@ FetchContent_Declare(SFML
     SYSTEM)
 FetchContent_MakeAvailable(SFML)
 
+find_package(OpenMP)
+
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/fonts
     DESTINATION ${CMAKE_BINARY_DIR}/bin)
 
@@ -24,5 +26,5 @@ PRIVATE
     src/quadTree.cpp
 )
 target_compile_features(particlelife PRIVATE cxx_std_17)
-target_link_libraries(particlelife PRIVATE SFML::Graphics)
+target_link_libraries(particlelife PRIVATE SFML::Graphics OpenMP::OpenMP_CXX)
 target_compile_options(particlelife PRIVATE -O3)

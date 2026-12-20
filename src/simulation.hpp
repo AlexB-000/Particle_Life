@@ -77,10 +77,12 @@ struct Simulation{
         else return;
         
         sf::Vector2f force = forceMagnitude * u;
+#pragma omp critical
         part1.acc -= force;
     }
 
     void solveInteractions(){
+        #pragma omp parallel for
         for (int i=0; i < particles.size(); i++){
             Particle & part1 = particles[i];
 
@@ -116,14 +118,17 @@ struct Simulation{
     }
 
     void applyBoundaryConditions(){
-        for (Particle & particle : particles){
-            applyBoundaryConditions(particle);
+#pragma omp parallel for
+        for (uint32_t i = 0; i < particles.size(); i++) {
+            applyBoundaryConditions(particles[i]);
         }
     }
 
     void updatePositions(float dt){
         // update positions of particles
-        for (auto & particle : particles) {
+#pragma omp parallel for
+        for (uint32_t i = 0; i < particles.size(); i++) {
+            Particle & particle = particles[i];
             particle.speed *= conf::k_friction;
             particle.half_speed = particle.speed + particle.acc * dt / 2.0f;
             particle.pos = particle.pos + particle.half_speed * dt;
@@ -141,12 +146,14 @@ struct Simulation{
 
     void step(float dt){
         solveInteractions();
-        for (Particle & particle : particles) {
+#pragma omp parallel for
+        for (uint32_t i = 0; i < particles.size(); i++) {
+            Particle & particle = particles[i];
             if (particle.initialized)
-            particle.speed = particle.half_speed + particle.acc * dt / 2.0f;
+                particle.speed = particle.half_speed + particle.acc * dt / 2.0f;
             else {
-            particle.half_speed = particle.speed - particle.acc * dt / 2.0f;
-            particle.initialized = true;
+                particle.half_speed = particle.speed - particle.acc * dt / 2.0f;
+                particle.initialized = true;
             }
         }
         applyBoundaryConditions();
