@@ -3,10 +3,10 @@
 #include <random>
 #include <vector>
 #include <fstream>
+#include <iomanip>
 
 #include "configuration.hpp"
 #include "simulation.hpp"
-#include "render.hpp"
 #include "events.hpp"
 
 int32_t intFromString(const char* adr){
@@ -27,6 +27,7 @@ int32_t intFromString(const char* adr){
 }
 
 void show_rules(const std::vector<std::vector<float>> & rules){
+    std::cout << std::fixed << std::setprecision(2);
     std::cout << "Rules:" << std::endl;
     for (uint32_t i = 0; i < rules.size(); i++){
         for (uint32_t j = 0; j < rules[i].size(); j++){
@@ -97,6 +98,8 @@ int main(int argc, char* argv[]){
         }
 
         // Rendering
+        window.clear();
         render.draw(window);
+        window.display();
     }
 }

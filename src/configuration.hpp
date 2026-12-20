@@ -7,10 +7,10 @@ namespace conf
 sf::Vector2u const window_size = {1600, 900};
 sf::Vector2f const window_size_f = static_cast<sf::Vector2f>(window_size);
 
-uint32_t const max_framerate = 60;
-float const dt = 10.0f / static_cast<float>(max_framerate);
+uint32_t const max_framerate = 80;
+float const dt = 16.0f / static_cast<float>(max_framerate);
 
-constexpr uint32_t types = 50;
+constexpr uint32_t types = 20;
 constexpr uint32_t total_quantity = 3000;
 constexpr uint32_t quantity = total_quantity / types;
 
