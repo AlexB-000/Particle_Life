@@ -23,12 +23,9 @@ public:
         for (int i=0; i < simulation.particles.size(); i++){
             const Particle& particle = simulation.particles[i];
 
-            sf::Vector2f pos = particle.pos*scale + shift;
-            shape.setPosition(pos);
+            shape.setPosition(particle.pos*scale + shift);
 
-            sf::Color color = simulation.colors[particle.type];
-
-            shape.setFillColor(color);
+            shape.setFillColor(simulation.colors[particle.type]);
             window.draw(shape);
         }
         if(conf::draw_quad_tree) simulation.qtree.draw(window);
