@@ -26,6 +26,7 @@ public:
         renderTex.clear(sf::Color::Transparent);
 
         sf::CircleShape templateCircle(texSize.x / 2.0f);
+        templateCircle.setFillColor(sf::Color::White);
         renderTex.draw(templateCircle);
         renderTex.display();
         circleTex = renderTex.getTexture();
