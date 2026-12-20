@@ -52,8 +52,6 @@ struct Simulation{
         for (uint32_t t = 0; t < types; t++){
             for (uint32_t i = 0; i < quantity[t]; i++){
                 sf::Vector2f pos {dis_x(gen), dis_y(gen)};
-                sf::Vector2f speed {0, 0};
-                sf::Vector2f acc {0, 0};
                 particles.push_back({pos, t});
             }
         }

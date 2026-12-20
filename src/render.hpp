@@ -17,12 +17,11 @@ public:
         // Rendering
         window.clear();
 
+        sf::CircleShape shape{conf::particle_size*scale};
+        shape.setOrigin({conf::particle_size*scale, conf::particle_size*scale});
+
         for (int i=0; i < simulation.particles.size(); i++){
             const Particle& particle = simulation.particles[i];
-
-            sf::CircleShape shape{conf::particle_size*scale};
-
-            shape.setOrigin({conf::particle_size*scale, conf::particle_size*scale});
 
             sf::Vector2f pos = particle.pos*scale + shift;
             shape.setPosition(pos);
