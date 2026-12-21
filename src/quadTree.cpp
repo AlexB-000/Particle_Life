@@ -71,9 +71,9 @@ void QuadTree::clear() {
     SE.reset();
 }
 
-std::vector<Point> QuadTree::query(Rect range, std::vector<Point> & foundPoints) {
+void QuadTree::query(Rect range, std::vector<Point> & foundPoints) {
     if (!boundary.intersects(range)) {
-        return foundPoints;
+        return;
     }
 
     for (const auto & p : points) {
@@ -88,8 +88,6 @@ std::vector<Point> QuadTree::query(Rect range, std::vector<Point> & foundPoints)
         (*SW).query(range, foundPoints);
         (*SE).query(range, foundPoints);
     }
-
-    return foundPoints;
 }
 
 void QuadTree::draw(sf::RenderWindow & window) {

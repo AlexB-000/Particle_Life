@@ -36,7 +36,7 @@ public:
     QuadTree(Rect inBoundary, int inCapacity);
     void insert(Point point);
     void clear();
-    std::vector<Point> query(Rect range, std::vector<Point> & foundPoints);
+    void query(Rect range, std::vector<Point> & foundPoints);
 
     void draw(sf::RenderWindow & window);
 };

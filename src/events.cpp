@@ -22,11 +22,21 @@ void processEvents(sf::Window & window, Simulation& simulation, Render& render, 
             render.scale *= pow(conf::zoom_sensitivity, mouseWheelScroll->delta);
             if (render.scale <= 1){
                 render.scale = 1;
-                render.shift = {0, 0};
-            } else {
-                // Adjust the camera shift based on the mouse position
-                render.shift =  sf::Vector2f(localPosition) - worldPosition * render.scale;
             }
+            // Adjust the camera shift based on the mouse position
+            render.shift =  sf::Vector2f(localPosition) - worldPosition * render.scale;
         }
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left)) {
+        render.shift.x += conf::move_sensitivity;
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right)) {
+        render.shift.x -= conf::move_sensitivity;
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)) {
+        render.shift.y += conf::move_sensitivity;
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down)) {
+        render.shift.y -= conf::move_sensitivity;
     }
 }

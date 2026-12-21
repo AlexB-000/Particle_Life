@@ -58,8 +58,27 @@ public:
 
         for (size_t i = 0; i < simulation.particles.size(); ++i) {
             uint32_t idx = i * 6;
-            sf::Vector2f topLeft = simulation.particles[i].pos * scale + shift
-                - sf::Vector2f{conf::particle_size * scale, conf::particle_size * scale};
+            sf::Vector2f topLeft;
+            if (conf::cyclic){
+                topLeft = simulation.particles[i].pos + shift/scale
+                    - sf::Vector2f{conf::particle_size, conf::particle_size};
+
+                while (topLeft.x < 0)
+                    topLeft.x += conf::window_size_f.x;
+                while (topLeft.x >= conf::window_size_f.x)
+                    topLeft.x -= conf::window_size_f.x;
+
+                while (topLeft.y < 0)
+                    topLeft.y += conf::window_size_f.y;
+                while (topLeft.y >= conf::window_size_f.y)
+                    topLeft.y -= conf::window_size_f.y;
+
+                topLeft *= scale;
+            } else {
+                topLeft = simulation.particles[i].pos + shift
+                    - sf::Vector2f{conf::particle_size, conf::particle_size};
+            }
+
             sf::Vector2f topRight = topLeft +
                 sf::Vector2f{diameter * scale, 0.0f};
             sf::Vector2f bottomLeft = topLeft +
